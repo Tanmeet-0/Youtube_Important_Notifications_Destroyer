@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
     <head>
         <title>Youtube Important Notifications Destroyer</title>
         <style>
@@ -12,6 +11,18 @@
                 --text_colour: white;
                 --button_colour: rebeccapurple;
                 --outline_colour: green;
+
+                --slider_track_colour_red_input: #d70000;
+                --slider_track_colour_green_input: #228B22;
+                --slider_track_colour_blue_input: #0000da;
+
+                --webkit_slider_track_height: 16px;
+                --mozilla_slider_track_height: 8px;
+                --slider_track_border_width: 4px;
+                --slider_track_border_colour: rgb(200, 200, 200);
+                --slider_thumb_colour: #2cbbcb;
+                --slider_thumb_width: 8px;
+                --slider_thumb_height: 28px;
             }
 
             body {
@@ -57,7 +68,7 @@
                     cursor: pointer;
                 }
 
-                input#highlight_colour:hover {
+                input#highlight_colour:not([disabled]):hover {
                     filter: brightness(var(--hover_brightness));
                     cursor: pointer;
                 }
@@ -90,24 +101,120 @@
                 border: none;
             }
 
-            input#highlight_colour::after {
-                content: "";
-                display: block;
-                position: absolute;
-                left: -5px;
-                top: -5px;
-                width: 150px;
-                height: 50px;
-                border-radius: 15px;
-                padding: 0;
-                border: none;
-            }
-
             #colour_input_outline {
                 display: inline-block;
                 border: 7px solid rgb(200, 200, 200);
                 border-radius: 22px;
             }
+
+            #alternate_highlight_colour_input_grid {
+                display: grid;
+                grid-template-columns: 1fr 3fr;
+                grid-auto-rows: 1fr;
+            }
+
+            .alternate_highlight_colour_part_title {
+                text-align: right;
+                margin-block: auto;
+                font-size: medium;
+                padding-block: 10px;
+            }
+
+            label[for="alternate_highlight_colour_red_part"] {
+                color: var(--slider_track_colour_red_input);
+            }
+
+            label[for="alternate_highlight_colour_green_part"] {
+                color: var(--slider_track_colour_green_input);
+            }
+
+            label[for="alternate_highlight_colour_blue_part"] {
+                color: var(--slider_track_colour_blue_input);
+            }
+
+            .alternate_highlight_colour_part_input__outside {
+                margin-block: auto;
+            }
+
+            .alternate_highlight_colour_part_input {
+                width: 80%;
+                height: var(--slider_thumb_height);
+                padding-block: 10px;
+                appearance: none;
+                position: relative;
+                background-color: transparent;
+                background: transparent;
+                overflow-x: hidden;
+            }
+
+            .alternate_highlight_colour_part_input::-webkit-slider-runnable-track {
+                height: var(--webkit_slider_track_height);
+                border: var(--slider_track_border_width) solid var(--slider_track_border_colour);
+                z-index: 1;
+            }
+
+            #alternate_highlight_colour_red_part::-webkit-slider-runnable-track {
+                background-color: var(--slider_track_colour_red_input);
+            }
+
+            #alternate_highlight_colour_green_part::-webkit-slider-runnable-track {
+                background-color: var(--slider_track_colour_green_input);
+            }
+
+            #alternate_highlight_colour_blue_part::-webkit-slider-runnable-track {
+                background-color: var(--slider_track_colour_blue_input);
+            }
+
+            .alternate_highlight_colour_part_input::-webkit-slider-thumb {
+                appearance: none;
+                width: var(--slider_thumb_width);
+                height: var(--slider_thumb_height);
+                background-color: var(--slider_thumb_colour);
+                border: none;
+                border-radius: 0;
+                margin-top: calc((((var(--slider_thumb_height) - var(--webkit_slider_track_height)) / 2) + var(--slider_track_border_width)) * -1);
+                z-index: 1;
+            }
+
+            .alternate_highlight_colour_part_input::-moz-range-track {
+                height: var(--mozilla_slider_track_height);
+                border: var(--slider_track_border_width) solid var(--slider_track_border_colour);
+            }
+
+            #alternate_highlight_colour_red_part::-moz-range-track {
+                background-color: var(--slider_track_colour_red_input);
+            }
+
+            #alternate_highlight_colour_green_part::-moz-range-track {
+                background-color: var(--slider_track_colour_green_input);
+            }
+
+            #alternate_highlight_colour_blue_part::-moz-range-track {
+                background-color: var(--slider_track_colour_blue_input);
+            }
+
+            .alternate_highlight_colour_part_input::-moz-range-thumb{
+                width: var(--slider_thumb_width);
+                height: var(--slider_thumb_height);
+                background-color: var(--slider_thumb_colour);
+                border: none;
+                border-radius: 0;
+            }
+
+            @media (hover: hover) {
+                .alternate_highlight_colour_part_input:not([disabled]) {
+                    cursor: pointer;
+                }
+
+                .alternate_highlight_colour_part_input:not([disabled]):hover::-webkit-slider-thumb {
+                    filter: brightness(var(--hover_brightness));
+                }
+
+                .alternate_highlight_colour_part_input:not([disabled]):hover::-moz-range-thumb {
+                    filter: brightness(var(--hover_brightness));
+                }
+            }
+
 
             /* button and input elements styling thanks to https://antvil.github.io/css-sos/index.html */
         </style>
@@ -131,6 +238,35 @@
             <input id="highlight_colour" type="color" alpha name="highlight_colour">
         </div>
         <div class="section_break"></div>
+
+        <div id="alternate_colour_input_section">
+            <div id="alternate_highlight_colour_input_grid">
+                <label class="alternate_highlight_colour_part_title" for="alternate_highlight_colour_red_part">
+                    RED
+                </label>
+                <div class="alternate_highlight_colour_part_input__outside">
+                    <input type="range" min="0" max="255" step="1" id="alternate_highlight_colour_red_part"
+                        class="alternate_highlight_colour_part_input">
+                </div>
+
+                <label class="alternate_highlight_colour_part_title" for="alternate_highlight_colour_green_part">
+                    GREEN
+                </label>
+                <div class="alternate_highlight_colour_part_input__outside">
+                    <input type="range" min="0" max="255" step="1" id="alternate_highlight_colour_green_part"
+                        class="alternate_highlight_colour_part_input">
+                </div>
+
+                <label class="alternate_highlight_colour_part_title" for="alternate_highlight_colour_blue_part">
+                    BLUE
+                </label>
+                <div class="alternate_highlight_colour_part_input__outside">
+                    <input type="range" min="0" max="255" step="1" id="alternate_highlight_colour_blue_part"
+                        class="alternate_highlight_colour_part_input">
+                </div>
+            </div>
+            <div class="section_break"></div>
+        </div>
     </body>
 
 </html>
