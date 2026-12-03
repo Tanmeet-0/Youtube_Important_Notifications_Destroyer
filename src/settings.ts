@@ -1,3 +1,10 @@
+if (!globalThis.browser) {
+    // for chrome versions before 148
+    // @ts-expect-error
+    globalThis.browser = chrome;
+}
+
+
 class Setting {
     private name: string;
     private default_value: any;
@@ -10,12 +17,12 @@ class Setting {
     async set_value(value: any) {
         const storage_update: { [key: string]: any } = {};
         storage_update[this.name] = value;
-        await chrome.storage.local.set(storage_update);
+        await browser.storage.local.set(storage_update);
     }
 
     async get_value() {
         // if there is no value, default value is set and returned
-        let storage_object = await chrome.storage.local.get(this.name);
+        let storage_object = await browser.storage.local.get(this.name);
         let value = storage_object[this.name];
         if (value === undefined) {
             await this.set_value(this.default_value);
@@ -25,7 +32,7 @@ class Setting {
     }
 
     add_on_changed_listener(callback: (new_value: any) => void) {
-        chrome.storage.local.onChanged.addListener((changes) => {
+        browser.storage.local.onChanged.addListener((changes) => {
             if (changes[this.name] !== undefined) {
                 var new_value = changes[this.name].newValue ?? this.default_value;
                 callback(new_value);
