@@ -1,8 +1,14 @@
 {
+    "include": [
+        "src/**/*"
+    ],
     "compilerOptions": {
         "removeComments": true,
         "target": "es2022",
         "strict": true,
-        "types": ["chrome", "@types/firefox-webext-browser"]
+        "types": [
+            "chrome",
+            "@types/firefox-webext-browser"
+        ],
     }
 }
