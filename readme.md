@@ -40,4 +40,5 @@ npm run build
 ## TODO
 
 - publish on mozilla, edge and other browsers
+- replace yes/no buttons with a toggle button
 - add internationalization
