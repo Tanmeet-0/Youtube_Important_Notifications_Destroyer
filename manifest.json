@@ -3,7 +3,7 @@
     "description": "Remove the important section from Youtube Notifications and merge the important notifications with other notifications in order.",
 
     "manifest_version": 3,
-    "version": "6",
+    "version": "7",
 
     "action": { "default_popup": "./pages/options.html" },
 

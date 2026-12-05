@@ -14,7 +14,6 @@ const Browser_Info: Browser_Info = {
             this.IS_FIREFOX = false;
             if (browser.runtime.getBrowserInfo) {
                 let browser_info = await browser.runtime.getBrowserInfo();
-                console.log(browser_info);
                 if (browser_info.name === "Firefox") {
                     this.IS_FIREFOX = true;
                 }
