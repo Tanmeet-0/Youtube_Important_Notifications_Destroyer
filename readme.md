@@ -7,6 +7,8 @@ The highlight colour for important notifications can be modified.
 
 Built using Typescript for the restructuring logic, Webpack for the bundler and npm for managing everything.
 
+Button and Input elements styling thanks to [https://antvil.github.io/css-sos/index.html](https://antvil.github.io/css-sos/index.html)
+
 ## Available On
 
 - Chrome Web Store: [https://chromewebstore.google.com/detail/youtube-important-notific/bjobiiodonihbengfmfdnfhncifcjidc](https://chromewebstore.google.com/detail/youtube-important-notific/bjobiiodonihbengfmfdnfhncifcjidc)
