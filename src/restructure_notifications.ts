@@ -2,7 +2,7 @@ import {
     Restructure_Notifications_Setting,
     Highlight_Important_Notifications_Setting,
     Highlight_Colour_Setting,
-} from "./settings";
+} from "./storage";
 
 window.addEventListener("load", () => {
     let document_observer = new MutationObserver(observe_document_to_add_observer_to_notification_panel);

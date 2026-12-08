@@ -2,7 +2,7 @@ import {
     Restructure_Notifications_Setting,
     Highlight_Important_Notifications_Setting,
     Highlight_Colour_Setting,
-} from "./settings";
+} from "./storage";
 
 import { Browser_Info } from "./browser_info";
 
