@@ -42,7 +42,6 @@ npm run build
 ## TODO
 
 - publish on mozilla, edge and other browsers
-- replace yes/no buttons with a toggle button
 - add keyboard shortcuts for settings
 - add internationalization
 - eventually make a system for easier cross browser development and release
