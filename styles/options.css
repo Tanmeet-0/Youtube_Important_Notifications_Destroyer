@@ -4,8 +4,18 @@
 
     --bg_colour: black;
     --text_colour: white;
-    --button_colour: rebeccapurple;
-    --outline_colour: green;
+    --bland_colour: rgb(200, 200, 200);
+
+    --switch_track_colour: rebeccapurple;
+    --switch_track_height: 35px;
+    --switch_track_width: 70px;
+
+    --switch_on_thumb_colour: limegreen;
+    --switch_off_thumb_colour: var(--bland_colour);
+    --switch_thumb_height: 25px;
+    --switch_thumb_width: 25px;
+    --switch_thumb_offset_inline_start: calc((var(--switch_track_height) - var(--switch_thumb_height)) / 2);
+    --switch_toggle_animation: 0.2s linear;
 
     --slider_track_colour_red_input: #d70000;
     --slider_track_colour_green_input: #228b22;
@@ -14,7 +24,8 @@
     --webkit_slider_track_height: 16px;
     --mozilla_slider_track_height: 8px;
     --slider_track_border_width: 4px;
-    --slider_track_border_colour: rgb(200, 200, 200);
+    --slider_track_border_colour: var(--bland_colour);
+
     --slider_thumb_colour: #2cbbcb;
     --slider_thumb_width: 8px;
     --slider_thumb_height: 28px;
@@ -31,45 +42,19 @@ body {
     font-family: Verdana;
 }
 
-h2 {
+label.option_heading {
+    display: block;
     font-size: large;
+    font-weight: bold;
+    margin-block: 10px;
 }
 
-.section_break {
+div.section_break {
     padding: 10px;
 }
 
-button {
-    position: relative;
-    width: 80px;
-    height: 40px;
-    margin-inline: 10px;
-    padding-top: 2px;
-    background-color: var(--button_colour);
-    border: 5px solid var(--bg_colour);
-    color: var(--text_colour);
-}
-
-button.selected {
-    border: 5px solid var(--outline_colour);
-}
-
-@media (hover: hover) {
-    button:not([disabled]):hover {
-        background-color: rgb(
-            from var(--button_colour) calc(r * var(--hover_brightness)) calc(g * var(--hover_brightness))
-                calc(b * var(--hover_brightness))
-        );
-        /*  using filter: brightness applies the brightness effect to the button and the border,
-                        workaround to apply the brightness effect only to the button    */
-
-        cursor: pointer;
-    }
-
-    input#highlight_colour:not([disabled]):hover {
-        filter: brightness(var(--hover_brightness));
-        cursor: pointer;
-    }
+label[for="highlight_colour"] {
+    pointer-events: none;
 }
 
 input#highlight_colour {
@@ -99,23 +84,29 @@ input#highlight_colour::-webkit-color-swatch {
     border: none;
 }
 
-#colour_input_outline {
+input#highlight_colour:not([disabled]):focus {
+    filter: brightness(var(--hover_brightness));
+    cursor: pointer;
+}
+
+div#colour_input_outline {
     display: inline-block;
-    border: 7px solid rgb(200, 200, 200);
+    border: 7px solid var(--bland_colour);
     border-radius: 22px;
 }
 
-#alternate_highlight_colour_input_grid {
+div#alternate_highlight_colour_input_grid {
     display: grid;
     grid-template-columns: 1fr 3fr;
     grid-auto-rows: 1fr;
 }
 
-.alternate_highlight_colour_part_title {
+label.alternate_highlight_colour_part_title {
     text-align: right;
     margin-block: auto;
     font-size: medium;
     padding-block: 10px;
+    pointer-events: none;
 }
 
 label[for="alternate_highlight_colour_red_part"] {
@@ -130,14 +121,14 @@ label[for="alternate_highlight_colour_blue_part"] {
     color: var(--slider_track_colour_blue_input);
 }
 
-.alternate_highlight_colour_part_input__outside {
+div.alternate_highlight_colour_part_input__outside {
     margin-block: auto;
 }
 
-.alternate_highlight_colour_part_input {
+input.alternate_highlight_colour_part_input {
     width: 80%;
     height: var(--slider_thumb_height);
-    padding-block: 10px;
+    margin-block: 10px;
     appearance: none;
     position: relative;
     background-color: transparent;
@@ -145,25 +136,29 @@ label[for="alternate_highlight_colour_blue_part"] {
     overflow-x: hidden;
 }
 
-.alternate_highlight_colour_part_input::-webkit-slider-runnable-track {
+input.alternate_highlight_colour_part_input:not([disabled]):focus {
+    cursor: pointer;
+}
+
+input.alternate_highlight_colour_part_input::-webkit-slider-runnable-track {
     height: var(--webkit_slider_track_height);
     border: var(--slider_track_border_width) solid var(--slider_track_border_colour);
     z-index: 1;
 }
 
-#alternate_highlight_colour_red_part::-webkit-slider-runnable-track {
+input#alternate_highlight_colour_red_part::-webkit-slider-runnable-track {
     background-color: var(--slider_track_colour_red_input);
 }
 
-#alternate_highlight_colour_green_part::-webkit-slider-runnable-track {
+input#alternate_highlight_colour_green_part::-webkit-slider-runnable-track {
     background-color: var(--slider_track_colour_green_input);
 }
 
-#alternate_highlight_colour_blue_part::-webkit-slider-runnable-track {
+input#alternate_highlight_colour_blue_part::-webkit-slider-runnable-track {
     background-color: var(--slider_track_colour_blue_input);
 }
 
-.alternate_highlight_colour_part_input::-webkit-slider-thumb {
+input.alternate_highlight_colour_part_input::-webkit-slider-thumb {
     appearance: none;
     width: var(--slider_thumb_width);
     height: var(--slider_thumb_height);
@@ -176,24 +171,28 @@ label[for="alternate_highlight_colour_blue_part"] {
     z-index: 1;
 }
 
-.alternate_highlight_colour_part_input::-moz-range-track {
+input.alternate_highlight_colour_part_input:not([disabled]):focus::-webkit-slider-thumb {
+    filter: brightness(var(--hover_brightness));
+}
+
+input.alternate_highlight_colour_part_input::-moz-range-track {
     height: var(--mozilla_slider_track_height);
     border: var(--slider_track_border_width) solid var(--slider_track_border_colour);
 }
 
-#alternate_highlight_colour_red_part::-moz-range-track {
+input#alternate_highlight_colour_red_part::-moz-range-track {
     background-color: var(--slider_track_colour_red_input);
 }
 
-#alternate_highlight_colour_green_part::-moz-range-track {
+input#alternate_highlight_colour_green_part::-moz-range-track {
     background-color: var(--slider_track_colour_green_input);
 }
 
-#alternate_highlight_colour_blue_part::-moz-range-track {
+input#alternate_highlight_colour_blue_part::-moz-range-track {
     background-color: var(--slider_track_colour_blue_input);
 }
 
-.alternate_highlight_colour_part_input::-moz-range-thumb {
+input.alternate_highlight_colour_part_input::-moz-range-thumb {
     width: var(--slider_thumb_width);
     height: var(--slider_thumb_height);
     background-color: var(--slider_thumb_colour);
@@ -201,16 +200,125 @@ label[for="alternate_highlight_colour_blue_part"] {
     border-radius: 0;
 }
 
+input.alternate_highlight_colour_part_input:not([disabled]):focus::-moz-range-thumb {
+    filter: brightness(var(--hover_brightness));
+}
+
+label[for="toggle_restructure_notifications"] {
+    pointer-events: none;
+}
+
+label[for="toggle_highlight_important_notifications"] {
+    pointer-events: none;
+}
+
+input.toggle_switch {
+    appearance: none;
+    position: relative;
+    width: var(--switch_track_width);
+    height: var(--switch_track_height);
+}
+
+input.toggle_switch::before {
+    position: absolute;
+    content: "";
+    display: block;
+    top: 50%;
+    left: 50%;
+    transform: translate(0, -50%) translate(-50%, 0);
+    width: var(--switch_track_width);
+    height: var(--switch_track_height);
+    background-color: var(--switch_track_colour);
+    border: none;
+    border-radius: 0px;
+}
+
+input.toggle_switch:not([disabled]):focus::before {
+    cursor: pointer;
+}
+
+input.toggle_switch:not([disabled]):focus::after {
+    cursor: pointer;
+    filter: brightness(var(--hover_brightness));
+}
+
+input.toggle_switch::after {
+    position: absolute;
+    content: "";
+    display: block;
+    top: 50%; /* size of outside container */
+    transform: translate(0, -50%) translate(var(--switch_thumb_offset_inline_start), 0); /* size of this */
+    width: var(--switch_thumb_width);
+    height: var(--switch_thumb_height);
+    background-color: var(--switch_off_thumb_colour);
+    border: none;
+    border-radius: 0;
+}
+
+input.toggle_switch.toggle_switch_animated::after {
+    animation: var(--switch_toggle_animation) switching_off;
+}
+
+input.toggle_switch:checked::after {
+    background-color: var(--switch_on_thumb_colour);
+    left: 100%; /* size of outside container */
+    transform: translate(0, -50%) translate(-100%) translate(calc(var(--switch_thumb_offset_inline_start) * -1), 0); /* size of this */
+}
+
+input.toggle_switch.toggle_switch_animated:checked:after {
+    animation: var(--switch_toggle_animation) switching_on;
+}
+
+@keyframes switching_on {
+    from {
+        left: 0%; /* size of outside container */
+        transform: translate(0, -50%) translate(var(--switch_thumb_offset_inline_start), 0); /* size of this */
+        background-color: var(--switch_off_thumb_colour);
+    }
+    to {
+        left: 100%; /* size of outside container */
+        transform: translate(0, -50%) translate(-100%) translate(calc(var(--switch_thumb_offset_inline_start) * -1), 0); /* size of this */
+        background-color: var(--switch_on_thumb_colour);
+    }
+}
+
+@keyframes switching_off {
+    from {
+        left: 100%; /* size of outside container */
+        transform: translate(0, -50%) translate(-100%) translate(calc(var(--switch_thumb_offset_inline_start) * -1), 0); /* size of this */
+        background-color: var(--switch_on_thumb_colour);
+    }
+    to {
+        left: 0%; /* size of outside container */
+        transform: translate(0, -50%) translate(var(--switch_thumb_offset_inline_start), 0); /* size of this */
+        background-color: var(--switch_off_thumb_colour);
+    }
+}
+
 @media (hover: hover) {
-    .alternate_highlight_colour_part_input:not([disabled]) {
+    input#highlight_colour:not([disabled]):hover {
+        filter: brightness(var(--hover_brightness));
         cursor: pointer;
     }
 
-    .alternate_highlight_colour_part_input:not([disabled]):hover::-webkit-slider-thumb {
+    input.alternate_highlight_colour_part_input:not([disabled]):hover {
+        cursor: pointer;
+    }
+
+    input.alternate_highlight_colour_part_input:not([disabled]):hover::-webkit-slider-thumb {
         filter: brightness(var(--hover_brightness));
     }
 
-    .alternate_highlight_colour_part_input:not([disabled]):hover::-moz-range-thumb {
+    input.alternate_highlight_colour_part_input:not([disabled]):hover::-moz-range-thumb {
+        filter: brightness(var(--hover_brightness));
+    }
+
+    input.toggle_switch:not([disabled]):hover::before {
+        cursor: pointer;
+    }
+
+    input.toggle_switch:not([disabled]):hover::after {
+        cursor: pointer;
         filter: brightness(var(--hover_brightness));
     }
 }

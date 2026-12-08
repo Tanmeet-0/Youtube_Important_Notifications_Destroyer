@@ -1,26 +1,34 @@
 <!DOCTYPE html>
 <html>
+
     <head>
-        <link href="../styles/options.css" rel="stylesheet"/>
+        <link href="../styles/options.css" rel="stylesheet" />
 
         <title>Youtube Important Notifications Destroyer</title>
-        
+
     </head>
 
     <body>
         <script src="../scripts/options.js"></script>
 
-        <h2> Restructure Important Notifications </h2>
-        <button id="enable_restructuring_notifications">YES</button>
-        <button id="disable_restructuring_notifications">NO</button>
+
+        <label class="option_heading" for="toggle_restructure_notifications">
+            Restructure Important Notifications
+        </label>
+        <input id="toggle_restructure_notifications" type="checkbox" switch class="toggle_switch">
         <div class="section_break"></div>
 
-        <h2> Highlight Important Notifications</h2>
-        <button id="enable_highlighting_important_notification">YES</button>
-        <button id="disable_highlighting_important_notification">NO</button>
+
+        <label class="option_heading" for="toggle_highlight_important_notifications">
+            Highlight Important Notifications
+        </label>
+        <input id="toggle_highlight_important_notifications" type="checkbox" switch class="toggle_switch">
         <div class="section_break"></div>
 
-        <h2> Highlight Colour </h2>
+
+        <label class="option_heading" for="highlight_colour">
+            Highlight Colour
+        </label>
         <div id="colour_input_outline">
             <input id="highlight_colour" type="color" alpha name="highlight_colour">
         </div>

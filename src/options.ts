@@ -8,19 +8,25 @@ import { Browser_Info } from "./browser_info";
 
 window.addEventListener("load", async function () {
     await Browser_Info.initialize();
-    let restructure_notifications_enable_button = document.getElementById(
-        "enable_restructuring_notifications",
-    ) as HTMLButtonElement | null;
-    let restructure_notifications_disable_button = document.getElementById(
-        "disable_restructuring_notifications",
-    ) as HTMLButtonElement | null;
 
-    let highlight_important_notifications_enable_button = document.getElementById(
-        "enable_highlighting_important_notification",
-    ) as HTMLButtonElement | null;
-    let highlight_important_notifications_disable_button = document.getElementById(
-        "disable_highlighting_important_notification",
-    ) as HTMLButtonElement | null;
+    let toggle_switches = document.getElementsByClassName("toggle_switch");
+    for (const t_switch of toggle_switches) {
+        // prevent animations from running on page load
+        // animations are only loaded when the element is clicked on for the first time
+        t_switch.addEventListener(
+            "click",
+            function () {
+                t_switch.classList.add("toggle_switch_animated");
+            },
+            { once: true },
+        );
+    }
+
+    let restructure_notifications_toggle = document.getElementById("toggle_restructure_notifications") as HTMLInputElement | null;
+
+    let highlight_important_notifications_toggle = document.getElementById(
+        "toggle_highlight_important_notifications",
+    ) as HTMLInputElement | null;
 
     let highlight_colour_input = document.getElementById("highlight_colour") as HTMLInputElement | null;
 
@@ -36,26 +42,12 @@ window.addEventListener("load", async function () {
         "alternate_highlight_colour_blue_part",
     ) as HTMLInputElement | null;
 
-    restructure_notifications_enable_button!.addEventListener("click", async function () {
-        await Restructure_Notifications_Setting.enable();
-        restructure_notifications_enable_button!.classList.add("selected");
-        restructure_notifications_disable_button!.classList.remove("selected");
-    });
-    restructure_notifications_disable_button!.addEventListener("click", async function () {
-        await Restructure_Notifications_Setting.disable();
-        restructure_notifications_disable_button!.classList.add("selected");
-        restructure_notifications_enable_button!.classList.remove("selected");
+    restructure_notifications_toggle!.addEventListener("click", async function () {
+        Restructure_Notifications_Setting.set_value(restructure_notifications_toggle!.checked);
     });
 
-    highlight_important_notifications_enable_button!.addEventListener("click", async function () {
-        await Highlight_Important_Notifications_Setting.enable();
-        highlight_important_notifications_enable_button!.classList.add("selected");
-        highlight_important_notifications_disable_button!.classList.remove("selected");
-    });
-    highlight_important_notifications_disable_button!.addEventListener("click", async function () {
-        await Highlight_Important_Notifications_Setting.disable();
-        highlight_important_notifications_disable_button!.classList.add("selected");
-        highlight_important_notifications_enable_button!.classList.remove("selected");
+    highlight_important_notifications_toggle!.addEventListener("click", async function () {
+        Highlight_Important_Notifications_Setting.set_value(highlight_important_notifications_toggle!.checked);
     });
 
     if (Browser_Info.IS_FIREFOX) {
@@ -103,17 +95,9 @@ window.addEventListener("load", async function () {
     }
 
     // initialize values
-    if (await Restructure_Notifications_Setting.is_enabled()) {
-        restructure_notifications_enable_button!.classList.add("selected");
-    } else {
-        restructure_notifications_disable_button!.classList.add("selected");
-    }
+    restructure_notifications_toggle!.checked = await Restructure_Notifications_Setting.get_value();
 
-    if (await Highlight_Important_Notifications_Setting.is_enabled()) {
-        highlight_important_notifications_enable_button!.classList.add("selected");
-    } else {
-        highlight_important_notifications_disable_button!.classList.add("selected");
-    }
+    highlight_important_notifications_toggle!.checked = await Highlight_Important_Notifications_Setting.get_value();
 
     let current_highlight_colour = (await Highlight_Colour_Setting.get_value()) as string;
     highlight_colour_input!.value = current_highlight_colour;
